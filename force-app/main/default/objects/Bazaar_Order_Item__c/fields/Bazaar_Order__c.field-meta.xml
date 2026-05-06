@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Bazaar_Order__c</fullName>
+    <label>Bazaar Order</label>
+    <referenceTo>Bazaar_Order__c</referenceTo>
+    <relationshipLabel>Bazaar Order Items</relationshipLabel>
+    <relationshipName>Bazaar_Order_Items</relationshipName>
+    <type>MasterDetail</type>
+</CustomField>

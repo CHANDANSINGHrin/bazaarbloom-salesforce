@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Bazaar_Product__c</fullName>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <label>Bazaar Product</label>
+    <referenceTo>Bazaar_Product__c</referenceTo>
+    <relationshipLabel>Bazaar Order Items</relationshipLabel>
+    <relationshipName>Bazaar_Order_Items</relationshipName>
+    <required>true</required>
+    <type>Lookup</type>
+</CustomField>

@@ -1,0 +1,8 @@
+.git
+.gitignore
+.sfdx
+.sf
+node_modules
+package-lock.json
+server.js
+data

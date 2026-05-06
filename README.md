@@ -1,32 +1,44 @@
-# BazaarBloom
+# BazaarBloom Salesforce
 
-A polished e-commerce storefront with a Node.js backend, JSON database, product discovery, category filtering, server-side cart persistence, and order creation.
+BazaarBloom is a Salesforce e-commerce starter built with Lightning Web Components, Apex, and custom objects.
 
-## Run Locally
+## What It Includes
 
-Run the Node.js server:
+- `bazaarStorefront` LWC for product browsing, search, category filtering, cart, and checkout
+- `BazaarStoreController` Apex backend
+- Salesforce database objects:
+  - `Bazaar_Product__c`
+  - `Bazaar_Order__c`
+  - `Bazaar_Order_Item__c`
+- Permission set: `BazaarBloom_User`
+- Sample product CSV: `data/products.csv`
+
+## Deploy
+
+Authorize a Salesforce org:
 
 ```bash
-npm start
+sf org login web --alias bazaarbloom
 ```
 
-Then visit `http://localhost:5500`.
+Deploy metadata:
 
-## Features
+```bash
+sf project deploy start --target-org bazaarbloom
+```
 
-- Responsive storefront landing section
-- Collection cards and featured product grid
-- Backend API for products, cart, and orders
-- JSON database in `data/db.json`
-- Product search and category filtering from backend data
-- Interactive cart drawer with server-side quantity updates
-- Checkout button that creates an order and clears the cart
-- Clean, lightweight HTML/CSS/JavaScript setup
+Assign permission set:
 
-## API
+```bash
+sf org assign permset --name BazaarBloom_User --target-org bazaarbloom
+```
 
-- `GET /api/products?search=&category=`
-- `GET /api/cart/:sessionId`
-- `POST /api/cart/:sessionId/items`
-- `DELETE /api/cart/:sessionId/items/:productId`
-- `POST /api/orders`
+Import sample products:
+
+```bash
+sf data import bulk --sobject Bazaar_Product__c --file data/products.csv --target-org bazaarbloom
+```
+
+## Use
+
+Open Lightning App Builder or Experience Builder and add **BazaarBloom Storefront** to a page.

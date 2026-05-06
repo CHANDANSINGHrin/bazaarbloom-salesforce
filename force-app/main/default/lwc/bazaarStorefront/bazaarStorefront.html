@@ -1,0 +1,101 @@
+<template>
+    <section class="store-shell">
+        <header class="hero">
+            <div>
+                <p class="eyebrow">BazaarBloom</p>
+                <h1>Curated shopping inside Salesforce.</h1>
+                <p class="hero-copy">
+                    Browse products, filter collections, build a cart, and create
+                    Salesforce order records from one storefront component.
+                </p>
+            </div>
+            <button class="cart-button" type="button" onclick={toggleCart}>
+                Cart <strong>{cartCount}</strong>
+            </button>
+        </header>
+
+        <section class="toolbar">
+            <lightning-input
+                type="search"
+                label="Search"
+                value={searchTerm}
+                onchange={handleSearchChange}
+            ></lightning-input>
+            <lightning-combobox
+                label="Category"
+                value={category}
+                options={categoryOptions}
+                onchange={handleCategoryChange}
+            ></lightning-combobox>
+        </section>
+
+        <template if:true={errorMessage}>
+            <div class="notice error">{errorMessage}</div>
+        </template>
+
+        <template if:true={isLoading}>
+            <lightning-spinner alternative-text="Loading products"></lightning-spinner>
+        </template>
+
+        <section class="product-grid" aria-live="polite">
+            <template for:each={products} for:item="product">
+                <article class="product-card" key={product.id}>
+                    <img src={product.image} alt={product.name} />
+                    <div class="product-body">
+                        <div class="product-meta">
+                            <span>{product.tag}</span>
+                            <span>{product.stock} in stock</span>
+                        </div>
+                        <h2>{product.name}</h2>
+                        <div class="product-row">
+                            <strong>{product.formattedPrice}</strong>
+                            <button type="button" data-id={product.id} onclick={addToCart}>
+                                Add
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            </template>
+        </section>
+
+        <template if:true={showCart}>
+            <aside class="cart-panel" aria-label="Shopping cart">
+                <div class="cart-head">
+                    <h2>Your Cart</h2>
+                    <button type="button" onclick={toggleCart} aria-label="Close cart">x</button>
+                </div>
+                <div class="cart-items">
+                    <template if:true={hasCartItems}>
+                        <template for:each={cartItems} for:item="item">
+                            <div class="cart-item" key={item.id}>
+                                <img src={item.image} alt={item.name} />
+                                <div>
+                                    <h3>{item.name}</h3>
+                                    <p>{item.formattedPrice} x {item.quantity}</p>
+                                </div>
+                                <button type="button" data-id={item.id} onclick={removeFromCart}>
+                                    Remove
+                                </button>
+                            </div>
+                        </template>
+                    </template>
+                    <template if:false={hasCartItems}>
+                        <p>Your cart is empty.</p>
+                    </template>
+                </div>
+                <footer class="cart-footer">
+                    <div>
+                        <span>Subtotal</span>
+                        <strong>{formattedSubtotal}</strong>
+                    </div>
+                    <button class="checkout" type="button" onclick={checkout} disabled={isCheckoutDisabled}>
+                        Checkout
+                    </button>
+                    <template if:true={orderMessage}>
+                        <p class="notice">{orderMessage}</p>
+                    </template>
+                </footer>
+            </aside>
+        </template>
+    </section>
+</template>
