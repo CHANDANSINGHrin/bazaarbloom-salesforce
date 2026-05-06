@@ -1,0 +1,60 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "name": "Linen Lounge Throw",
+      "category": "home",
+      "tag": "Home",
+      "price": 48,
+      "image": "https://images.unsplash.com/photo-1519710164239-da123dc03ef4?auto=format&fit=crop&w=900&q=80",
+      "stock": 24
+    },
+    {
+      "id": 2,
+      "name": "Walnut Desk Lamp",
+      "category": "home",
+      "tag": "Home",
+      "price": 76,
+      "image": "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=900&q=80",
+      "stock": 18
+    },
+    {
+      "id": 3,
+      "name": "Noise Control Headset",
+      "category": "tech",
+      "tag": "Tech",
+      "price": 129,
+      "image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=80",
+      "stock": 15
+    },
+    {
+      "id": 4,
+      "name": "Compact Work Keyboard",
+      "category": "tech",
+      "tag": "Tech",
+      "price": 94,
+      "image": "https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=900&q=80",
+      "stock": 21
+    },
+    {
+      "id": 5,
+      "name": "Everyday Canvas Tote",
+      "category": "style",
+      "tag": "Style",
+      "price": 38,
+      "image": "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=900&q=80",
+      "stock": 42
+    },
+    {
+      "id": 6,
+      "name": "Minimal City Sneakers",
+      "category": "style",
+      "tag": "Style",
+      "price": 112,
+      "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80",
+      "stock": 12
+    }
+  ],
+  "carts": {},
+  "orders": []
+}

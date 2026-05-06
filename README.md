@@ -1,13 +1,13 @@
 # BazaarBloom
 
-A polished static e-commerce storefront with product discovery, category filtering, search, and a cart drawer.
+A polished e-commerce storefront with a Node.js backend, JSON database, product discovery, category filtering, server-side cart persistence, and order creation.
 
 ## Run Locally
 
-Open `index.html` directly in a browser, or serve the folder with any static server.
+Run the Node.js server:
 
 ```bash
-python -m http.server 5500
+npm start
 ```
 
 Then visit `http://localhost:5500`.
@@ -16,6 +16,17 @@ Then visit `http://localhost:5500`.
 
 - Responsive storefront landing section
 - Collection cards and featured product grid
-- Product search and category filtering
-- Interactive cart drawer with quantity updates
+- Backend API for products, cart, and orders
+- JSON database in `data/db.json`
+- Product search and category filtering from backend data
+- Interactive cart drawer with server-side quantity updates
+- Checkout button that creates an order and clears the cart
 - Clean, lightweight HTML/CSS/JavaScript setup
+
+## API
+
+- `GET /api/products?search=&category=`
+- `GET /api/cart/:sessionId`
+- `POST /api/cart/:sessionId/items`
+- `DELETE /api/cart/:sessionId/items/:productId`
+- `POST /api/orders`

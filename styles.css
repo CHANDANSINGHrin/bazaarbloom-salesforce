@@ -490,6 +490,19 @@ h1 {
   border: 0;
 }
 
+.checkout-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.cart-message {
+  min-height: 22px;
+  margin: 12px 0 0;
+  color: var(--accent-dark);
+  font-size: 0.88rem;
+  font-weight: 800;
+}
+
 @media (max-width: 900px) {
   .main-nav {
     display: none;
