@@ -1,6 +1,6 @@
-# BazaarBloom Salesforce
+# E-Commerce Site
 
-BazaarBloom is a Salesforce e-commerce starter built with Lightning Web Components, Apex, and custom objects.
+A Salesforce developer project for an e-commerce storefront built with Lightning Web Components, Apex, and custom objects.
 
 ## What It Includes
 
@@ -12,33 +12,66 @@ BazaarBloom is a Salesforce e-commerce starter built with Lightning Web Componen
   - `Bazaar_Order_Item__c`
 - Permission set: `BazaarBloom_User`
 - Sample product CSV: `data/products.csv`
+- Scratch org definition: `config/project-scratch-def.json`
+- Deployment manifest: `manifest/package.xml`
 
-## Deploy
+## Developer Setup
+
+Install:
+
+- Salesforce CLI
+- VS Code
+- Salesforce Extension Pack for VS Code
+
+Clone the repo:
+
+```bash
+git clone https://github.com/CHANDANSINGHrin/bazaarbloom-salesforce.git
+cd e-commerce-site
+```
+
+## Deploy To A Developer Org
 
 Authorize a Salesforce org:
 
 ```bash
-sf org login web --alias bazaarbloom
+sf org login web --alias ecommerce-dev
 ```
 
 Deploy metadata:
 
 ```bash
-sf project deploy start --target-org bazaarbloom
+sf project deploy start --target-org ecommerce-dev
 ```
 
 Assign permission set:
 
 ```bash
-sf org assign permset --name BazaarBloom_User --target-org bazaarbloom
+sf org assign permset --name BazaarBloom_User --target-org ecommerce-dev
 ```
 
 Import sample products:
 
 ```bash
-sf data import bulk --sobject Bazaar_Product__c --file data/products.csv --target-org bazaarbloom
+sf data import bulk --sobject Bazaar_Product__c --file data/products.csv --target-org ecommerce-dev
+```
+
+Run Apex tests:
+
+```bash
+sf apex run test --class-names BazaarStoreControllerTest --target-org ecommerce-dev --result-format human --code-coverage
 ```
 
 ## Use
 
 Open Lightning App Builder or Experience Builder and add **BazaarBloom Storefront** to a page.
+
+## Optional Scratch Org Flow
+
+```bash
+sf org create scratch --definition-file config/project-scratch-def.json --alias ecommerce-scratch --duration-days 7
+sf project deploy start --target-org ecommerce-scratch
+sf org assign permset --name BazaarBloom_User --target-org ecommerce-scratch
+sf data import bulk --sobject Bazaar_Product__c --file data/products.csv --target-org ecommerce-scratch
+sf org open --target-org ecommerce-scratch
+```

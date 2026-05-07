@@ -5,7 +5,7 @@
       "default": true
     }
   ],
-  "name": "bazaarbloom-salesforce",
+  "name": "e-commerce-site",
   "namespace": "",
   "sfdcLoginUrl": "https://login.salesforce.com",
   "sourceApiVersion": "60.0"
