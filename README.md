@@ -26,7 +26,7 @@ Install:
 Clone the repo:
 
 ```bash
-git clone https://github.com/CHANDANSINGHrin/bazaarbloom-salesforce.git
+git clone https://github.com/CHANDANSINGHrin/bazaarbloom-salesforce.git e-commerce-site
 cd e-commerce-site
 ```
 
